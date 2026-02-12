@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salah Storage</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Sidebar / Navigation -->
+        <nav class="sidebar">
+            <div class="brand">
+                <i class="fa-solid fa-boxes-stacked"></i>
+                <h1>Salah Storage</h1>
+            </div>
+
+            <ul class="nav-links">
+                <li class="active" data-tab="dashboard">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>لوحة التحكم</span>
+                </li>
+                <li data-tab="inventory">
+                    <i class="fa-solid fa-box-open"></i>
+                    <span>المخزون</span>
+                </li>
+
+                <li data-tab="expenses">
+                    <i class="fa-solid fa-money-bill-wave"></i>
+                    <span>المصروفات</span>
+                </li>
+                <li data-tab="settings">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>الإعدادات</span>
+                </li>
+            </ul>
+
+            <button id="theme-toggle" class="theme-toggle">
+                <i class="fa-solid fa-moon"></i>
+                <span>الوضع الليلي</span>
+            </button>
+            <div class="copyright-footer">
+                <small>&copy; 2026 تم التصميم بواسطة <br> <strong>Ahmed Salah Alhalfawy</strong></small>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <button id="menu-toggle" class="menu-toggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <h2 id="page-title">نظرة عامة</h2>
+                <div class="date-display" id="current-date"></div>
+            </header>
+
+            <!-- Dashboard View -->
+            <section id="dashboard" class="view active-view">
+                <div class="stats-grid">
+                    <div class="stat-card total-inventory">
+                        <div class="icon-bg"><i class="fa-solid fa-warehouse"></i></div>
+                        <h3>قيمة المخزون</h3>
+                        <p class="stat-value" id="inventory-value">0 ج.م</p>
+                    </div>
+
+                    <div class="stat-card total-expenses">
+                        <div class="icon-bg"><i class="fa-solid fa-receipt"></i></div>
+                        <h3>إجمالي المصروفات</h3>
+                        <p class="stat-value" id="expenses-value">0 ج.م</p>
+                    </div>
+                    <div class="stat-card net-profit">
+                        <div class="icon-bg"><i class="fa-solid fa-coins"></i></div>
+                        <h3>صافي الأرباح (التقديري)</h3>
+                        <p class="stat-value" id="net-profit-value">0 ج.م</p>
+                        <small>بناءً على هامش الربح المسجل</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Inventory View -->
+            <section id="inventory" class="view">
+                <div class="actions-bar">
+                    <button class="btn btn-primary" onclick="openModal('inventory-modal')">
+                        <i class="fa-solid fa-plus"></i> إضافة منتج
+                    </button>
+                    <input type="text" placeholder="بحث في المخزن..." class="search-input" id="inventory-search">
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>المنتج</th>
+                                <th>الكمية</th>
+                                <th>سعر الشراء</th>
+                                <th>سعر البيع</th>
+                                <th>الإجمالي</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-list">
+                            <!-- Items will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+
+
+            <!-- Expenses View -->
+            <section id="expenses" class="view">
+                <div class="actions-bar">
+                    <button class="btn btn-danger" onclick="openModal('expense-modal')">
+                        <i class="fa-solid fa-minus"></i> تسجيل مصروف
+                    </button>
+                    <input type="text" placeholder="بحث في المصروفات..." class="search-input" id="expense-search">
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>البند</th>
+                                <th>التكلفة</th>
+                                <th>التاريخ</th>
+                                <th>ملاحظات</th>
+                                <th>إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="expenses-list">
+                            <!-- Expenses will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Settings View -->
+            <section id="settings" class="view">
+                <div class="settings-card">
+                    <h3>بيانات التطبيق</h3>
+                    <p>يتم حفظ جميع البيانات محلياً على هذا الجهاز فقط.</p>
+                    <button class="btn btn-outline-danger" onclick="clearAllData()">
+                        <i class="fa-solid fa-trash"></i> مسح كافة البيانات
+                    </button>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="inventory-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>إضافة منتج جديد</h3>
+                <span class="close-modal" onclick="closeModal('inventory-modal')">&times;</span>
+            </div>
+            <form id="inventory-form">
+                <div class="form-group">
+                    <label>اسم المنتج</label>
+                    <input type="text" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label>الكمية</label>
+                    <input type="number" name="quantity" required min="1">
+                </div>
+                <div class="form-group two-col">
+                    <div>
+                        <label>سعر الشراء (للقطعة)</label>
+                        <input type="number" name="buyPrice" required min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label>سعر البيع (للقطعة)</label>
+                        <input type="number" name="sellPrice" required min="0" step="0.01">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary full-width">حفظ</button>
+            </form>
+        </div>
+    </div>
+
+
+
+    <div id="expense-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>تسجيل مصروف جديد</h3>
+                <span class="close-modal" onclick="closeModal('expense-modal')">&times;</span>
+            </div>
+            <form id="expense-form">
+                <div class="form-group">
+                    <label>بند الصرف</label>
+                    <input type="text" name="title" required placeholder="مثال: فاتورة كهرباء، نقل...">
+                </div>
+                <div class="form-group">
+                    <label>القيمة</label>
+                    <input type="number" name="amount" required min="0" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات (اختياري)</label>
+                    <textarea name="notes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn btn-danger full-width">تسجيل</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
